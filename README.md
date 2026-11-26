@@ -1,6 +1,6 @@
 # STITCHED – Every Moment, A Piece of Your Story 🧵📖
 
-> **Human-Computer Interaction (HCI) Mini-Project**  
+> **Human-Computer Interaction**  
 > An interactive digital memory journal and scrapbook inspired by traditional junk journaling, vintage diaries, paper collages, and memory keeping.
 
 ---
@@ -153,5 +153,5 @@ To test all HCI features in under 3 minutes:
 
 ---
 
-*Crafted with care for Human-Computer Interaction (HCI).*  
+*Crafted with care for Human-Computer Interaction.*  
 **STITCHED – Every Moment, A Piece of Your Story.**
