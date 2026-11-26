@@ -1,6 +1,6 @@
 # STITCHED – Every Moment, A Piece of Your Story 🧵📖
 
-> **Human-Computer Interaction**  
+ 
 > An interactive digital memory journal and scrapbook inspired by traditional junk journaling, vintage diaries, paper collages, and memory keeping.
 
 ---
