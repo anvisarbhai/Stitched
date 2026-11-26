@@ -1,0 +1,41 @@
+flowchart TD
+    subgraph Client["Client Browser Environment (STITCHED SPA)"]
+        UI["User Interface Canvas (HTML5 + CSS3 Custom Tokens)"]
+        Router["Application Controller & Route Dispatcher (app.js)"]
+        
+        subgraph Modules["Interactive Feature Modules (Vanilla ES6+ JS)"]
+            Memories["Memories Manager (memories.js)\n- CRUD Operations\n- Diary Stream Renderer"]
+            Calendar["Calendar Manager (calendar.js)\n- Monthly Matrix Arithmetic\n- Day Drawer Inspector"]
+            Gallery["Gallery Manager (gallery.js)\n- Multi-Field Substring Search\n- Masonry Layout Engine"]
+            Capsules["Time Capsule Manager (timecapsule.js)\n- Second-by-Second Countdown\n- Confetti Celebration Engine"]
+            Prompts["Prompts Catalog (prompts.js)\n- 23 Curated Inquiries\n- Non-Repeating Randomizer"]
+        end
+        
+        subgraph Engines["Core Engine Abstractions"]
+            Audio["Procedural Web Audio Engine (sound.js)\n- Paper Rustle (Bandpass Noise)\n- Stamp Thump (Triangle Oscillator)\n- Shutter Click (Sine Wave Pairs)\n- Unlock Chime (C-Major Arpeggio)"]
+            Storage["Storage Manager (storage.js)\n- Offscreen Canvas Downsampling (900x900px, JPEG 0.78)\n- LocalStorage UTF-16 Serialization\n- JSON Backup Export & Restoration Engine"]
+        end
+    end
+    
+    subgraph BrowserDB["Browser Client Storage"]
+        LocalStorage[("HTML5 LocalStorage\n- stitched_memories\n- stitched_capsules\n- stitched_profile\n- stitched_settings")]
+    end
+
+    UI --> Router
+    Router --> Memories
+    Router --> Calendar
+    Router --> Gallery
+    Router --> Capsules
+    Router --> Prompts
+    
+    Memories --> Audio
+    Calendar --> Audio
+    Gallery --> Audio
+    Capsules --> Audio
+
+    Memories --> Storage
+    Calendar --> Storage
+    Gallery --> Storage
+    Capsules --> Storage
+
+    Storage <--> LocalStorage

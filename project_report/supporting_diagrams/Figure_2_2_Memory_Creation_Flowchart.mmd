@@ -1,0 +1,23 @@
+flowchart TD
+    Start([User Clicks 'Pin a Memory']) --> OpenModal[Open Memory Creation Modal Form]
+    OpenModal --> FillData[Enter Title, Date, Description, Location, Tags]
+    FillData --> SelectMood[Select Emotional Mood Pill (9 Emotions)]
+    SelectMood --> CheckPhoto{Upload Photograph?}
+    
+    CheckPhoto -- Yes --> FileInput[User Selects Image File or Drags & Drops]
+    FileInput --> CanvasProcess[Offscreen HTML5 Canvas Image Processing:\n- Scale down to max 900x900px maintaining ratio\n- Fill background with warm off-white\n- Compress to JPEG Data URL at 0.78 quality]
+    CanvasProcess --> PolaroidPreview[Render Real-Time Polaroid Frame Preview]
+    PolaroidPreview --> Submit[User Submits Form]
+    
+    CheckPhoto -- No --> Submit
+    
+    Submit --> Validate{Title & Date Valid?}
+    Validate -- No --> ErrorToast[Display Vintage Warning Toast Alert & Highlight Input]
+    ErrorToast --> FillData
+    
+    Validate -- Yes --> SaveStorage[Serialize to LocalStorage Key 'stitched_memories']
+    SaveStorage --> TriggerAudio[Web Audio API: Play Postmark Stamp Thump]
+    TriggerAudio --> CloseModal[Close Modal Dialog & Dispatch 'refreshAllViews']
+    CloseModal --> UpdateUI[Update Home Stats, Recent Collage, Calendar Indicators, Gallery Grid]
+    UpdateUI --> SuccessToast[Display Vintage Paper Toast: 'Memory pinned to your journal!']
+    SuccessToast --> End([End of Flow])

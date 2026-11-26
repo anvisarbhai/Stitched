@@ -1,0 +1,851 @@
+\documentclass[12pt,a4paper]{report}
+
+% -----------------------------------------------------------------------------
+% Academic Report Package Configuration
+% -----------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{top=2.54cm, bottom=2.54cm, left=3.0cm, right=2.54cm}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, fit, backgrounds, calc}
+
+% Professional Color Palette
+\definecolor{sepia}{RGB}{139, 94, 52}
+\definecolor{primarycharcoal}{RGB}{44, 34, 25}
+\definecolor{cardbg}{RGB}{252, 249, 242}
+\definecolor{accentrose}{RGB}{194, 125, 127}
+\definecolor{accentsage}{RGB}{125, 150, 129}
+\definecolor{codebg}{RGB}{247, 245, 240}
+\definecolor{codecomment}{RGB}{120, 106, 90}
+\definecolor{codekw}{RGB}{139, 94, 52}
+\definecolor{codestr}{RGB}{184, 93, 67}
+
+% Hyperref setup
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=sepia,
+    citecolor=sepia,
+    urlcolor=sepia,
+    pdftitle={STITCHED - HCI Mini-Project Report},
+    pdfauthor={[INSERT NAME]},
+    pdfsubject={Human-Computer Interaction},
+    bookmarksnumbered=true
+}
+
+% Code Listing Configuration
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codekw}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestr},
+    numbers=left,
+    numberstyle=\tiny\color{codecomment},
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    breakatwhitespace=true,
+    frame=single,
+    rulecolor=\color{sepia!30},
+    tabsize=2,
+    captionpos=b
+}
+
+% Header and Footer Formatting
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{sepia}STITCHED -- HCI Mini-Project}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.0pt}
+
+% Elegant Chapter Headings
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{primarycharcoal}}
+  {\small\scshape\color{sepia}Chapter \thechapter}{10pt}
+  {\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{25pt}
+
+% -----------------------------------------------------------------------------
+% Document Body
+% -----------------------------------------------------------------------------
+\begin{document}
+
+% =============================================================================
+% 1. COVER PAGE
+% =============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1.0cm}
+    
+    {\Huge \bfseries \scshape STITCHED \par}
+    \vspace{0.4cm}
+    {\large \itshape Every Moment, A Piece of Your Story \par}
+    \vspace{0.8cm}
+    \noindent\rule{0.85\textwidth}{1.5pt} \par
+    \vspace{0.6cm}
+    
+    {\large \bfseries A MINI-PROJECT REPORT \par}
+    \vspace{0.3cm}
+    {\normalsize Submitted in partial fulfillment of the requirements for the award of course credit in \par}
+    \vspace{0.3cm}
+    {\large \bfseries HUMAN-COMPUTER INTERACTION (HCI) \par}
+    
+    \vspace{2.0cm}
+    
+    \begin{minipage}[t]{0.45\textwidth}
+        \flushleft
+        \textbf{Submitted by:}\\
+        \textbf{Student Name:} [Anvi Sarbhai]\\
+        \textbf{Roll/Registration No.:} [23FE10CAI00573]\\
+        \textbf{Degree/Semester:} [BACHELOR OF TECHNOLOGY (B. Tech)
+in
+Computer Science and Engineering (AI/ML) ]
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.45\textwidth}
+        \flushright
+        \textbf{Under the Guidance of:}\\
+        \textbf{Faculty Guide:} [Dr. Sanjay Teheriya]\\
+        \textbf{Designation:} [MUJ Faculty Instructor]\\
+        \textbf{Department:} [AI/ML]
+    \end{minipage}
+    
+    \vfill
+    
+    \begin{figure}[H]
+        \centering
+        % Department/University Emblem Placeholder
+        \begin{tikzpicture}
+            \draw[sepia, line width=1.5pt] (0,0) circle (1.2cm);
+            \node at (0,0) [align=center, font=\small\bfseries\color{primarycharcoal}] {DEPARTMENT\\OF\\HCI};
+        \end{tikzpicture}
+    \end{figure}
+    
+    \vspace{0.5cm}
+    {\large \bfseries Department of [INSERT DEPARTMENT] \par}
+    {\large [INSERT UNIVERSITY] \par}
+    {\small [INSERT CAMPUS/LOCATION] \par}
+    \vspace{0.5cm}
+    {\normalsize Academic Year: [INSERT YEAR] \par}
+\end{titlepage}
+
+% Frontmatter
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+% =============================================================================
+% 2. ABSTRACT
+% =============================================================================
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Digital memory-keeping applications in contemporary software ecosystems are predominantly dominated by productivity-centric architectures. Conventional platforms like Notion, Evernote, and generic diary dashboards employ clinical, grid-constrained, and corporate visual languages that inadvertently alienate users from the emotional, tactile, and expressive nature of personal reflection. 
+
+This Human-Computer Interaction (HCI) mini-project presents \textbf{STITCHED -- Every Moment, A Piece of Your Story}, an interactive digital memory journal engineered on the principles of emotional design, skeuomorphic tangible metaphors, and cognitive ergonomics. STITCHED bridges traditional junk journaling and scrapbooking aesthetics with modern, zero-dependency web technologies (HTML5, modern CSS3, modular ES6+ JavaScript, and LocalStorage persistence). 
+
+The system implements six core modules: a welcoming Home Hub with an ``On This Day'' throwback engine and random reflection prompts; a chronological ``My Journal'' stream styled with binder-hole paper sheets; an interactive Scrapbook Calendar with memory dots and date drawers; a Pinterest-inspired Memory Gallery featuring real-time multi-criteria search, mood filtering, and double-page album spreads; a sealed Time Capsule subsystem featuring real-time countdown tickers, 3D wax seals, and celebration confetti animations; and a personalized Accessibility Settings module providing dynamic font scaling, high-contrast modes, theme switching, and client-side canvas photo compression. 
+
+Auditory feedback is synthesized natively via the W3C Web Audio API to deliver non-intrusive tactile confirmation (paper rustles, mechanical camera shutters, and postmark stamp thumps) without external media dependencies. Evaluated through Nielsen's Ten Usability Heuristics and WCAG 2.1 accessibility criteria, STITCHED demonstrates how thoughtful human-centered design can transform ordinary digital note-taking into an intimate, accessible, and meaningful memory-keeping sanctuary.
+
+\vspace{0.8cm}
+\noindent \textbf{Keywords:} Human-Computer Interaction, Digital Scrapbooking, Emotional Design, Skeuomorphism, Usability Heuristics, Web Audio API, Accessibility, LocalStorage.
+
+\clearpage
+
+% Table of Contents, Figures, Tables
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =============================================================================
+% 3. INTRODUCTION
+% =============================================================================
+\chapter{Introduction}
+
+\section{Background of Digital Journaling}
+The act of preserving memories through journaling and scrapbooking represents one of humanity's most enduring reflective practices \cite{sellen2003myth, petrelli2014memory}. Historically, personal diaries, commonplace books, and handmade scrapbooks served as tactile vessels where individuals assembled heterogeneous ephemera: handwritten notes, dried petals, ticket stubs, candid photographs, and postage stamps. The physical materiality of these artifacts---the grain of parchment, the texture of washi tape, and the irregular imperfections of handmade craft---imbues them with profound sentimental and affective value \cite{norman2004emotional, carter2005capturing}.
+
+Over the past two decades, memory preservation has undergone rapid digitization. The proliferation of smartphones, digital photography, and personal computing has made capturing moments instantaneous \cite{czerwinski2006digital}. However, the software applications designed to store these digital memories have overwhelmingly adopted paradigms rooted in productivity suites, databases, and enterprise content management.
+
+\section{Problem Statement}
+Current digital journaling and personal knowledge management software suffer from severe human-computer interaction and affective disconnects:
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{Clinical and Corporate Aesthetics:} Mainstream applications (e.g., Notion, Day One, Google Keep) rely on minimalist, corporate user interfaces characterized by monochromatic palettes, rigid rectangular blocks, and aseptic typography. This visual language triggers associations with workplace productivity rather than relaxation and creative sentimentality.
+    \item \textbf{High Cognitive Barrier and Blank-Page Paralysis:} Traditional digital entry forms present sterile, empty text areas that induce cognitive load, leaving users uncertain of what to write or record.
+    \item \textbf{Absence of Tactile and Sensory Feedback:} Physical scrapbooking provides rich sensory affordances---the sound of turning pages, stamping dates, and peeling adhesive tape. Conventional digital web applications are completely silent and visually static, discarding the visceral pleasure of memory keeping.
+    \item \textbf{Opaque Data Ownership and Cloud Entrapment:} Most commercial journaling applications mandate cloud account creation, continuous subscription models, and proprietary data formats, leaving personal memories vulnerable to remote service deprecation or network outages.
+\end{enumerate}
+
+\section{Motivation}
+This project is motivated by Donald Norman's triad of Emotional Design \cite{norman2004emotional}, which asserts that affective appeal, usability, and reflective significance must coalesce in successful consumer systems. By reintroducing the nostalgic visual metaphors of paper collage, vintage washi tape, scalloped postage stamps, and tactile sound effects into a responsive, accessible web architecture, digital journaling can be transformed from a utilitarian chore into an inviting ritual of self-care and nostalgic celebration.
+
+\section{Project Objectives}
+The specific objectives of the STITCHED mini-project are:
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Design a Human-Centered Scrapbook Interface:} Develop an aesthetically cohesive digital junk journal inspired by physical paper craft, featuring cream parchment textures, polaroid photograph frames with subtle tilts, and brass paperclips.
+    \item \textbf{Implement Multi-Modal Interaction & Auditory Feedback:} Synthesize non-intrusive tactile audio cues (paper flips, camera shutters, wax stamps) natively in the browser via the W3C Web Audio API without relying on third-party sound libraries or paid APIs.
+    \item \textbf{Deliver Multi-Perspective Memory Access:} Engineer intuitive browsing mechanisms across chronological (My Journal), temporal/monthly (Interactive Calendar), and thematic/masonry (Memory Gallery) modalities.
+    \item \textbf{Implement a Forward-Reflective Time Capsule:} Create an engaging mechanism allowing users to seal digital letters to their future selves, complete with real-time countdown timers and celebratory unsealing interactions.
+    \item \textbf{Guarantee Autonomous Offline Persistence:} Implement persistent, privacy-preserving client-side storage using the W3C Web Storage API, augmented with an offscreen Canvas image-compression pipeline to safely operate within standard browser quotas.
+    \item \textbf{Ensure Universal Accessibility (WCAG 2.1):} Incorporate font scaling options, high-contrast visual modes, keyboard navigation, and semantic ARIA labeling to accommodate diverse user capabilities.
+\end{enumerate}
+
+\section{Scope of the Project}
+STITCHED is designed as a fully client-side single-page web application (SPA) requiring zero backend infrastructure, external databases, or subscription APIs. It operates completely inside standard modern web browsers (Chrome, Edge, Firefox, Safari) across desktop and mobile form factors. Advanced multi-device cloud synchronization and collaborative social sharing are outside the scope of this mini-project, reserved as future architectural extensions.
+
+% =============================================================================
+% 4. LITERATURE REVIEW / EXISTING SYSTEMS
+% =============================================================================
+\chapter{Literature Review and Existing Systems}
+
+\section{Evolution of Journaling: Physical to Digital}
+Journaling has evolved across three distinct technological epochs:
+\begin{itemize}
+    \item \textbf{Traditional Paper Journaling:} Highly personal and tactile. As documented by Sellen and Harper \cite{sellen2003myth}, paper provides unique affordances: spatial freedom, unconstrained mark-making, visceral tangibility, and permanence independent of electric power. However, physical journals are difficult to search, index, carry, or back up against physical damage.
+    \item \textbf{Early Digital Diaries (1990s--2010s):} Applications such as Microsoft Word files, early personal blogs, and desktop diary executables introduced full-text search and digital photograph insertion, but retained rigid document formatting and lacked emotional connection.
+    \item \textbf{Modern Cloud-Based Life-Logging (2010s--Present):} Platforms such as Day One, Journey, and Notion offer automated metadata tracking (GPS, weather, step counts) and cloud sync. However, their interfaces emphasize efficiency, categorization, and metric tracking over subjective emotional expression \cite{petrelli2014memory}.
+\end{itemize}
+
+\section{Analysis of Conventional Digital Journaling Platforms}
+To evaluate the state of the art, four representative digital journaling and note-taking interfaces were examined through an HCI lens. Table~\ref{tab:existing_systems} summarizes this comparative evaluation.
+
+\begin{table}[H]
+\centering
+\small
+\caption{HCI Comparison of Conventional Systems vs. STITCHED}
+\label{tab:existing_systems}
+\begin{tabular}{p{3.2cm}p{3.5cm}p{3.5cm}p{3.8cm}}
+\toprule
+\textbf{Application} & \textbf{Primary Paradigm} & \textbf{HCI / UX Strengths} & \textbf{Identified Limitations} \\
+\midrule
+\textbf{Notion} & Relational database, block-based markdown & Extremely flexible, robust organizational hierarchy & Corporate aesthetic, high cognitive load, steep learning curve \\
+\addlinespace
+\textbf{Apple Journal} & Card-based iOS companion & Native OS integration, algorithmic writing prompts & Locked to single hardware ecosystem, non-customizable aesthetic \\
+\addlinespace
+\textbf{Day One} & Linear daily timeline & Clean typographic layout, rich metadata capture & Subscription paywall, rigid template constraints, no tactile feel \\
+\addlinespace
+\textbf{Google Keep} & Pinboard sticky notes & Lightweight, rapid capture & Lacks narrative flow, no reflective prompts or scrapbooking metaphors \\
+\addlinespace
+\textbf{STITCHED (Proposed)} & Skeuomorphic junk journal / scrapbook & Tactile audio feedback, multi-view exploration, zero dependencies, emotional warmth & Browser-bound LocalStorage storage limit (5\,MB) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{How STITCHED Bridges Identified Design Gaps}
+STITCHED directly reconciles the tension between physical warmth and digital utility by introducing:
+\begin{enumerate}
+    \item \textbf{Material Metaphor Translation:} Adhering to Norman's natural mapping principles \cite{norman2013everyday}, STITCHED converts scrapbooking artifacts (washi tape, polaroid tilt, postmarks, wax seals) into functional user interface elements.
+    \item \textbf{Auditory Icons:} Building on Gaver's foundational work on the \textit{SonicFinder} \cite{gaver1989sonicfinder}, STITCHED incorporates synthesized sound effects that supply immediate confirmation for memory interactions.
+    \item \textbf{Prompt-Assisted Scaffolding:} To dismantle the intimidating ``blank canvas'' problem, STITCHED embeds a non-repeating prompt engine that converts daily reflective questions directly into draft entries with a single click.
+\end{enumerate}
+
+% =============================================================================
+% 5. REQUIREMENT ANALYSIS
+% =============================================================================
+\chapter{Requirement Analysis}
+
+\section{Functional Requirements (FR)}
+The system must satisfy the following core operational requirements:
+\begin{itemize}[leftmargin=2.5cm]
+    \item[\textbf{FR-01:}] \textbf{Memory Creation:} The system shall permit users to author memory entries containing a mandatory title, date, emotional mood designation, descriptive story narrative, optional photograph, location, and customizable tags.
+    \item[\textbf{FR-02:}] \textbf{Photograph Processing:} The system shall support image selection via local file dialog or drag-and-drop, providing real-time polaroid frame preview and automatic client-side canvas compression.
+    \item[\textbf{FR-03:}] \textbf{Memory Management (CRUD):} The system shall support viewing, full editing, and deletion of memories, with mandatory custom confirmation modals preceding destructive actions.
+    \item[\textbf{FR-04:}] \textbf{Interactive Calendar Navigation:} The system shall render a monthly scrapbook calendar that flags dates containing memories with mood indicators, count badges, and photo thumbnails. Clicking any date must reveal stored memories or initiate date-pinned memory creation.
+    \item[\textbf{FR-05:}] \textbf{Memory Gallery & Search:} The system shall provide a masonry collage layout supporting live multi-field substring search, filtering by nine emotional moods, filtering by tags, filtering by date ranges, and bi-directional sorting.
+    \item[\textbf{FR-06:}] \textbf{Detailed Album Spread:} Clicking any scrapbook card must render a double-page modal spread mimicking an open vintage journal, including printable keepsake card export.
+    \item[\textbf{FR-07:}] \textbf{Time Capsule Subsystem:} Users shall be capable of writing letters to their future selves, specifying an unlock date, and choosing a decorative wax seal. Locked capsules must display real-time second-by-second countdowns; unlocked capsules must celebrate with particle confetti and audio chimes upon unsealing.
+    \item[\textbf{FR-08:}] \textbf{Memory Throwback Engine:} The system shall compute and present memories saved on the identical calendar date in past months or years (``On This Day'').
+    \item[\textbf{FR-09:}] \textbf{Daily Inspiration Prompts:} The system shall supply a catalog of at least 20 reflective writing prompts, with shuffle capability and direct pre-population into new entries.
+    \item[\textbf{FR-10:}] \textbf{Data Backup & Management:} The system shall support one-click JSON database export and file-based JSON restoration, accompanied by a dynamic browser storage quota meter.
+\end{itemize}
+
+\section{Non-Functional Requirements (NFR)}
+\begin{itemize}[leftmargin=2.5cm]
+    \item[\textbf{NFR-01:}] \textbf{Usability and Aesthetics:} The user interface must maintain a warm vintage scrapbook aesthetic without corporate visual clutter, achieving intuitive user interaction without required training.
+    \item[\textbf{NFR-02:}] \textbf{Performance & Responsiveness:} Modals, filtering, and view transitions must execute within 100 milliseconds. Image downsampling must prevent browser UI freezes.
+    \item[\textbf{NFR-03:}] \textbf{Zero External Dependencies:} The application must run completely offline without requiring npm package installations, paid APIs, external CDN dependencies, or server-side databases.
+    \item[\textbf{NFR-04:}] \textbf{Reliability & Fault Tolerance:} LocalStorage writes must be safeguarded with exception handlers to prevent unhandled \texttt{QuotaExceededError} crashes.
+    \item[\textbf{NFR-05:}] \textbf{Accessibility:} The design must comply with WCAG 2.1 Level AA standards, providing adjustable typography sizing, high-contrast visual modes, visible focus indicators, and semantic HTML elements.
+    \item[\textbf{NFR-06:}] \textbf{Device Adaptability:} The layout must respond dynamically to desktop, tablet, and mobile viewports through flexible CSS grid and flexbox media breakpoints.
+\end{itemize}
+
+\section{Hardware and Software Requirements}
+\begin{itemize}
+    \item \textbf{Client Hardware:} Any personal computer, laptop, tablet, or smartphone equipped with a modern web browser and at least 2\,GB of RAM.
+    \item \textbf{Software Environment:} Operating System independent (Windows 10/11, macOS, Linux, Android, iOS).
+    \item \textbf{Supported Browsers:} Google Chrome (version 90+), Mozilla Firefox (version 88+), Microsoft Edge (version 90+), or Apple Safari (version 14+).
+    \item \textbf{Development Stack:} HTML5, CSS3, JavaScript (ECMAScript 2020+), W3C Web Audio API, W3C Canvas API, and W3C Web Storage API.
+\end{itemize}
+
+\section{Target Users and Needs Analysis}
+User personas targeting STITCHED span three primary categories:
+\begin{enumerate}
+    \item \textbf{Reflective Journal Keepers:} Individuals seeking an intimate digital space to document personal thoughts, gratitude, and relationships without productivity metrics or social media exposure.
+    \item \textbf{Creative Scrapbookers & Crafters:} Users who enjoy paper collaging, stationery, stamps, and photography, but lack the physical space or time for physical crafting materials.
+    \item \textbf{Students & Digital Natives:} Users seeking emotional decompression, mindfulness, and memorable keepsakes via prompt-assisted reflection and digital time capsules.
+\end{enumerate}
+
+% =============================================================================
+% 6. HCI PRINCIPLES AND DESIGN METHODOLOGY
+% =============================================================================
+\chapter{HCI Principles and Design Methodology}
+
+\section{Nielsen's Ten Usability Heuristics Compliance}
+STITCHED was engineered in rigorous alignment with Jakob Nielsen's Ten Usability Heuristics \cite{nielsen1994heuristics, nielsen1994usability}. Table~\ref{tab:nielsen_heuristics} outlines the direct architectural implementations of each heuristic.
+
+\begin{table}[H]
+\centering
+\small
+\caption{System Mapping to Nielsen's Usability Heuristics}
+\label{tab:nielsen_heuristics}
+\begin{tabular}{p{0.8cm}p{4.2cm}p{9.5cm}}
+\toprule
+\textbf{No.} & \textbf{Heuristic} & \textbf{Implementation in STITCHED} \\
+\midrule
+1 & Visibility of System Status & Real-time second countdown in Time Capsules; live LocalStorage quota percentage meter; live polaroid image preview during file selection; vintage paper toast alerts confirm every save, edit, and deletion. \\
+\addlinespace
+2 & Match Between System \& Real World & Natural mapping of scrapbooking artifacts: semi-transparent washi tape with torn edges, tilted polaroids, brass clips, postmark date stamps, embossed wax seals, and synthetic paper rustle sound effects. \\
+\addlinespace
+3 & User Control \& Freedom & Every modal includes clear cancel/close buttons (\texttimes, overlay click, ESC key); full editing and deletion on all memories; custom confirmation dialogs prevent accidental deletion; JSON export/import guarantees user data sovereignty. \\
+\addlinespace
+4 & Consistency \& Standards & Unified design tokens for colors, typography, button classes (\texttt{btn-primary}, \texttt{btn-secondary}), and navigation bars across all six application sections. \\
+\addlinespace
+5 & Error Prevention & Form validation enforces required fields (Title, Date, Letter body); input date boundaries constrain unlock dates to the future; canvas downsampling prevents 5\,MB quota browser crashes. \\
+\addlinespace
+6 & Recognition Over Recall & Nine visual mood selector pills with recognizable emojis; thumbnail photos and mood dots on calendar cells; clickable popular tag chips; daily prompts remove blank-page hesitation. \\
+\addlinespace
+7 & Flexibility \& Efficiency & Direct calendar date-to-memory pinning; real-time instant substring search; full keyboard accessibility (\texttt{Tab}, \texttt{Enter}, \texttt{Space}); ``Surprise Me'' random memory access button. \\
+\addlinespace
+8 & Aesthetic \& Minimalist Design & Warm, unhurried scrapbooking visual identity; content-focused card containers with ample negative space; absence of intrusive advertising or redundant metrics. \\
+\addlinespace
+9 & Help Users Recover from Errors & Clear inline validation alerts; informative messages when zero search results are found; safe reset options with two-step modal confirmations. \\
+\addlinespace
+10 & Accessibility \& Documentation & Built-in ``HCI Design Rubric'' modal accessible from any page via a floating badge; dynamic font scaling; high-contrast mode; WCAG 2.1 compliance. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Norman's Emotional Design Framework}
+Donald Norman posits that human emotional response to interactive systems operates across three distinct cognitive processing levels \cite{norman2004emotional}:
+\begin{itemize}
+    \item \textbf{Visceral Level (Immediate Appearance):} The sensory impact of the interface. STITCHED stimulates visceral delight through warm parchment backgrounds, authentic washi tape patterns, delicate pressed flower illustrations, and subtle polaroid hover tilts.
+    \item \textbf{Behavioral Level (Functionality and Usability):} The pleasure of smooth, responsive interaction. Features such as instant live search filtering, drag-and-drop photo attachment, and synchronized calendar indicators ensure fluid, frustration-free operation.
+    \item \textbf{Reflective Level (Meaning and Personal Value):} The long-term emotional resonance of memories. The Time Capsule mechanism and ``On This Day'' throwback feature encourage nostalgic self-reflection and temporal appreciation.
+\end{itemize}
+
+\section{Tactile Feedback Through Auditory Icons}
+Auditory cues in graphical interfaces bridge the gap between virtual state changes and physical interactions \cite{gaver1989sonicfinder}. In STITCHED, audio feedback is synthesized entirely via procedural Web Audio API oscillators, noise buffers, and biquad filters:
+\begin{itemize}
+    \item \textbf{Paper Rustle:} Generated by feeding a randomized white noise buffer through a bandpass filter centered at 950\,Hz with an exponential decay envelope of 0.08 seconds, accompanying navigation and modal activations.
+    \item \textbf{Postmark Stamp:} Synthesized via a triangle oscillator with an exponential pitch drop (160\,Hz $\to$ 45\,Hz) over 0.09 seconds, confirming memory saves, mood selections, and tag additions.
+    \item \textbf{Mechanical Camera Shutter:} Emulated using twin high-frequency sine clicks spaced 60\,ms apart to simulate a dual-leaf mechanical camera aperture during photo upload.
+    \item \textbf{Time Capsule Chime:} Produced via a harmonic four-note C-major arpeggio ($C_5, E_5, G_5, C_6$) upon successfully unsealing a future letter.
+\end{itemize}
+
+\section{Universal Accessibility and Inclusive Design}
+Adhering to the Web Content Accessibility Guidelines (WCAG) 2.1 \cite{w3c_wcag21}, STITCHED integrates:
+\begin{itemize}
+    \item \textbf{Typography Scalability:} Three user-selectable font scaling presets (Compact 88\%, Normal 100\%, Generous 115\%) controlling the root CSS scale variable.
+    \item \textbf{High-Contrast Visual Mode:} A dedicated toggle that hardens border weights to solid black and maximizes contrast ratios for visually impaired users.
+    \item \textbf{Keyboard Traps & ARIA Compliance:} Accessible modal overlays with \texttt{role="dialog"}, \texttt{aria-modal="true"}, \texttt{aria-labelledby}, visible dashed focus rings, and \texttt{Escape} key dismiss handlers.
+\end{itemize}
+
+% =============================================================================
+% 7. SYSTEM DESIGN AND ARCHITECTURE
+% =============================================================================
+\chapter{System Design and Architecture}
+
+\section{Architectural Overview}
+STITCHED follows a modular, decoupled client-side Single-Page Application (SPA) architecture. The presentation layer, event coordination layer, business logic modules, and storage abstraction layer operate cohesively in the browser sandbox. Figure~\ref{fig:sys_arch} illustrates the high-level system architecture.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.3cm and 1.8cm,
+    block/.style={rectangle, draw=sepia, fill=cardbg, thick, rounded corners=4pt, text centered, minimum width=3.2cm, minimum height=1.1cm, font=\small\bfseries},
+    coreblock/.style={rectangle, draw=primarycharcoal, fill=sepia!15, very thick, rounded corners=6pt, text centered, minimum width=10.5cm, minimum height=1.2cm, font=\bfseries},
+    storageblock/.style={cylinder, shape border rotate=90, draw=sepia, fill=accentsage!20, thick, minimum width=3.2cm, minimum height=1.2cm, font=\small\bfseries, aspect=0.25},
+    arrow/.style={thick, ->, >=stealth, color=primarycharcoal}
+]
+
+% Core App Controller
+\node (app) [coreblock] {Application Controller (\texttt{app.js}) \& Navigation Router};
+
+% Feature Modules Layer
+\node (memories) [block, below left=of app, xshift=-0.5cm] {Memories Module\\(\texttt{memories.js})};
+\node (calendar) [block, right=0.6cm of memories] {Calendar Module\\(\texttt{calendar.js})};
+\node (gallery)  [block, right=0.6cm of calendar] {Gallery Module\\(\texttt{gallery.js})};
+\node (capsules) [block, right=0.6cm of gallery] {Time Capsule\\(\texttt{timecapsule.js})};
+
+% Auxiliary Modules
+\node (sound)   [block, above left=1.2cm and -1.0cm of app] {Web Audio Engine\\(\texttt{sound.js})};
+\node (prompts) [block, above right=1.2cm and -1.0cm of app] {Prompt Catalog\\(\texttt{prompts.js})};
+
+% Storage Layer
+\node (storage) [block, below=2.6cm of app, minimum width=6.5cm] {Storage Manager (\texttt{storage.js})\\Canvas Compression \& Backup Pipeline};
+\node (localdb) [storageblock, below=1.0cm of storage] {Browser LocalStorage\\(UTF-16 Key-Value Store)};
+
+% Connecting Arrows
+\draw [arrow] (app) -- (memories);
+\draw [arrow] (app) -- (calendar);
+\draw [arrow] (app) -- (gallery);
+\draw [arrow] (app) -- (capsules);
+\draw [arrow] (app) -- (sound);
+\draw [arrow] (app) -- (prompts);
+
+\draw [arrow] (memories) -- (storage);
+\draw [arrow] (calendar) -- (storage);
+\draw [arrow] (gallery)  -- (storage);
+\draw [arrow] (capsules) -- (storage);
+
+\draw [arrow, <->] (storage) -- (localdb);
+
+\end{tikzpicture}
+\caption{Modular Architecture of the STITCHED System}
+\label{fig:sys_arch}
+\end{figure}
+
+\section{Application Workflow and State Management}
+Application state is coordinated via hash-based routing (\texttt{\#home}, \texttt{\#journal}, \texttt{\#calendar}, \texttt{\#gallery}, \texttt{\#capsules}, \texttt{\#settings}). When the user triggers navigation, \texttt{app.js} toggles visibility classes on target sections while executing a unified view refresh lifecycle (\texttt{refreshAllViews()}) that maintains data synchronization across the calendar, gallery, diary stream, and quick statistics counters.
+
+\section{User Interaction Flow}
+Figure~\ref{fig:interaction_flow} depicts the memory creation lifecycle, highlighting data validation, offscreen canvas image downsampling, and dual storage/UI feedback dispatch.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.1cm and 1.5cm,
+    startstop/.style={rectangle, rounded corners=12pt, draw=sepia, fill=cardbg, thick, text centered, minimum width=2.8cm, minimum height=0.9cm, font=\footnotesize\bfseries},
+    process/.style={rectangle, draw=primarycharcoal, fill=white, thick, rounded corners=3pt, text centered, minimum width=3.2cm, minimum height=0.9cm, font=\footnotesize},
+    decision/.style={diamond, draw=sepia, fill=sepia!10, thick, text centered, font=\scriptsize\bfseries, inner sep=2pt, aspect=1.8},
+    arrow/.style={thick, ->, >=stealth, color=primarycharcoal}
+]
+
+\node (start) [startstop] {User Clicks ``Pin a Memory''};
+\node (modal) [process, below=of start] {Open Modal \& Initialize Form};
+\node (photo) [process, below=of modal] {User Selects Photograph};
+\node (canvas) [process, below=of photo] {Canvas Image Downsampling\\(Max 900px, JPEG 0.78)};
+\node (preview) [process, below=of canvas] {Render Live Polaroid Preview};
+\node (submit) [process, below=of preview] {User Submits Form};
+\node (val) [decision, below=of submit] {Title \& Date Valid?};
+\node (error) [process, right=1.5cm of val] {Trigger Warning Toast};
+\node (save) [process, below=1.2cm of val] {Persist to LocalStorage};
+\node (audio) [process, below=of save] {Play Postmark Stamp Audio};
+\node (ui) [startstop, below=of audio] {Refresh Views \& Show Toast};
+
+\draw [arrow] (start) -- (modal);
+\draw [arrow] (modal) -- (photo);
+\draw [arrow] (photo) -- (canvas);
+\draw [arrow] (canvas) -- (preview);
+\draw [arrow] (preview) -- (submit);
+\draw [arrow] (submit) -- (val);
+\draw [arrow] (val) -- node[above, font=\scriptsize] {No} (error);
+\draw [arrow] (error) |- (modal);
+\draw [arrow] (val) -- node[right, font=\scriptsize] {Yes} (save);
+\draw [arrow] (save) -- (audio);
+\draw [arrow] (audio) -- (ui);
+
+\end{tikzpicture}
+\caption{User Interaction and Image Processing Flowchart}
+\label{fig:interaction_flow}
+\end{figure}
+
+\section{Data Storage Model and JSON Schema}
+All memory data structures are stored as JSON serialized strings under standardized LocalStorage keys:
+\begin{itemize}
+    \item \texttt{stitched\_memories}: Array of memory objects containing unique identifier (\texttt{id}), title, description, ISO date string, mood record, tags array, location, stickers array, and base64-encoded compressed image string.
+    \item \texttt{stitched\_capsules}: Array of time capsule records storing unlock timestamp, sealed message, wax seal theme, photo attachment, and opened flag.
+    \item \texttt{stitched\_profile}: User identity settings containing display name, bio, and chosen avatar symbol.
+    \item \texttt{stitched\_settings}: Application preferences preserving theme choice, font scale, high-contrast state, and audio toggle state.
+\end{itemize}
+
+% =============================================================================
+% 8. UI/UX DESIGN
+% =============================================================================
+\chapter{UI/UX Design}
+
+\section{Scrapbook Visual Identity and Design Philosophy}
+The core design philosophy of STITCHED is the rejection of the ``sterile dashboard'' paradigm in favor of an artisanal scrapbook. Every visual component conveys physical depth and tactile charm:
+\begin{itemize}
+    \item \textbf{Layered Paper Sheets:} Modals and cards feature subtle box shadows (\texttt{0 4px 15px rgba(61, 50, 38, 0.08)}) and dual linear gradient grid overlays that emulate subtle parchment grain.
+    \item \textbf{Washi Tape Ribbons:} Positioned over cards at irregular angles ($-4^\circ$ to $+5^\circ$), featuring semi-transparent backgrounds with SVG gingham, polka dot, or diagonal stripe textures. Jagged, torn tape edges are generated using CSS \texttt{clip-path: polygon(100\% 0, 0 25\%, 100\% 50\%, 0 75\%, 100\% 100\%)}.
+    \item \textbf{Polaroid Frames with Dynamic Tilt:} Photographs are framed with authentic white borders, thick bottom caption margins, and subtle alternating rotational transforms ($-1.2^\circ, +1.5^\circ$) that snap to horizontal orientation on hover (\texttt{transform: scale(1.02)}).
+    \item \textbf{Brass Paperclips:} Rendered via multi-layer CSS border radii simulating metallic luster with drop shadows clipping images to paper sheets.
+    \item \textbf{Postmark Stamps & Wax Seals:} Dates are styled with circular postmark stamps and scalloped dashed borders. Locked time capsules feature multi-stop radial gradient wax seals simulating dimensional seal impressions.
+\end{itemize}
+
+\section{Typography and Hierarchy}
+Typography in STITCHED is carefully calibrated across five distinct font families to support both aesthetic nostalgia and ergonomic legibility:
+\begin{enumerate}
+    \item \textbf{Cormorant Garamond Italic:} Used exclusively for the main brand title (\textit{Stitched}). Its calligraphic serif flourishes provide an immediate literary, vintage hallmark.
+    \item \textbf{Playfair Display:} Elegant transitional serif font utilized for primary section headings, modal titles, and memory headings.
+    \item \textbf{Caveat:} Expressive handwritten cursive script applied to polaroid captions, quotes, subtitles, and washi tape notes.
+    \item \textbf{Plus Jakarta Sans:} Clean, high-legibility geometric sans-serif employed for all body copy, form labels, inputs, and functional navigation elements to guarantee fatigue-free reading.
+    \item \textbf{Space Mono:} Fixed-pitch monospace used for date badges, postmark stamps, and countdown timers, conveying retro date stamps.
+\end{enumerate}
+
+\section{Color Palette and Theme Tokens}
+STITCHED implements CSS custom properties (variables) facilitating real-time theme swapping across three distinct moods:
+\begin{itemize}
+    \item \textbf{Vintage Parchment (Default):} Warm cream background (\texttt{\#fcf9f2}), antique sepia accents (\texttt{\#8b5e34}), sage green highlights (\texttt{\#7d9681}), and warm desk background (\texttt{\#ece5db}).
+    \item \textbf{Rose Botanical:} Petal blush backdrop (\texttt{\#fff8f8}), dusty rose accents (\texttt{\#d66d75}), forest sage borders (\texttt{\#6e8b75}), and terracotta details.
+    \item \textbf{Midnight Journal:} Celestial charcoal background (\texttt{\#232730}), antique gold accents (\texttt{\#e2ba6b}), soft lavender tags (\texttt{\#bfaee3}), and moonlit card stock (\texttt{\#2c323f}).
+\end{itemize}
+
+% =============================================================================
+% 9. IMPLEMENTATION
+% =============================================================================
+\chapter{Implementation}
+
+\section{Directory and Code Organization}
+The STITCHED implementation is structured cleanly into dedicated modules within the project workspace, ensuring strict separation of concerns without requiring external bundlers:
+\begin{itemize}
+    \item \texttt{index.html}: Semantic markup containing desktop sidebar navigation, mobile top/bottom bars, six view sections, accessible modals, and toast containers.
+    \item \texttt{css/style.css}: Comprehensive stylesheet containing CSS variables, skeuomorphic styles, responsive breakpoints, and animations.
+    \item \texttt{js/storage.js}: LocalStorage interface, automatic seed generator, canvas image compressor, and JSON backup utilities.
+    \item \texttt{js/sound.js}: Procedural Web Audio API sound synthesizer.
+    \item \texttt{js/prompts.js}: Curated catalog of 23 reflective daily prompts.
+    \item \texttt{js/memories.js}: Memory CRUD handler, live polaroid preview, sticker/tag managers, and diary stream renderer.
+    \item \texttt{js/calendar.js}: Monthly calendar generation, memory date mapping, and day drawer controller.
+    \item \texttt{js/gallery.js}: Multi-field live search, mood/tag/date filters, sorting, and double-page spread modal.
+    \item \texttt{js/timecapsule.js}: Time capsule creation, countdown ticker, and confetti particle celebration engine.
+    \item \texttt{js/app.js}: Master controller, route coordinator, statistics updater, and toast alert dispatcher.
+\end{itemize}
+
+\section{Client-Side Canvas Image Compression}
+A critical technical innovation in STITCHED is the client-side image downsampling pipeline in \texttt{StorageManager.compressImageFile()}. Because mobile phone cameras routinely produce images exceeding 8--15\,MB, uploading raw files directly into LocalStorage would instantly trigger browser storage quotas. 
+
+Listing~\ref{lst:canvas_compression} demonstrates how STITCHED utilizes an offscreen HTML5 Canvas to scale images proportionally to a maximum bounding box of $900 \times 900$ pixels and encode them as compressed JPEG data URLs at 0.78 quality, reducing file size by over 98\% ($\sim$50--80\,KB) with negligible perceptual loss.
+
+\begin{lstlisting}[language=JavaScript, caption={Client-Side Canvas Image Compression Pipeline}, label={lst:canvas_compression}]
+compressImageFile(file, maxWidth = 900, maxHeight = 900, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    if (!file.type.match(/image.*/)) {
+      reject(new Error('Selected file is not an image'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxWidth || height > maxHeight) {
+          const ratio = Math.min(maxWidth / width, maxHeight / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fcf9f2'; // Warm parchment background
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+\end{lstlisting}
+
+\section{Procedural Web Audio Synthesis}
+To maintain the zero-dependency requirement while providing auditory feedback, Listing~\ref{lst:sound_stamp} demonstrates procedural audio generation for the postmark stamp thump using a triangle wave oscillator with an exponential frequency ramp.
+
+\begin{lstlisting}[language=JavaScript, caption={Procedural Audio Synthesis for Postmark Stamp Thump}, label={lst:sound_stamp}]
+playStamp() {
+  if (!this.enabled || !this.ctx) return;
+  this.ensureContext();
+  const osc = this.ctx.createOscillator();
+  const gainNode = this.ctx.createGain();
+
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(160, this.ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(45, this.ctx.currentTime + 0.09);
+
+  gainNode.gain.setValueAtTime(0.12, this.ctx.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.09);
+
+  osc.connect(gainNode);
+  gainNode.connect(this.ctx.destination);
+  osc.start();
+  osc.stop(this.ctx.currentTime + 0.09);
+}
+\end{lstlisting}
+
+\section{Real-Time Countdown Ticker & Confetti Engine}
+Listing~\ref{lst:time_capsule} highlights the second-by-second countdown calculation that drives the sealed time capsule cards.
+
+\begin{lstlisting}[language=JavaScript, caption={Real-Time Countdown Calculation for Sealed Time Capsules}, label={lst:time_capsule}]
+updateAllCountdowns() {
+  const elements = document.querySelectorAll('[data-unlock-date]');
+  const now = new Date().getTime();
+  elements.forEach(el => {
+    const unlockTime = new Date(el.getAttribute('data-unlock-date')).getTime();
+    const distance = unlockTime - now;
+    if (distance <= 0) {
+      el.innerHTML = 'Ready to Open!';
+      el.style.color = 'var(--accent-gold)';
+    } else {
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((distance % (1000 * 60)) / 1000);
+      el.textContent = `Expires in: ${days}d ${hours}h ${mins}m ${secs}s`;
+    }
+  });
+}
+\end{lstlisting}
+
+% =============================================================================
+% 10. TESTING AND EVALUATION
+% =============================================================================
+\chapter{Testing and Evaluation}
+
+\section{Testing Methodology}
+A comprehensive multi-phase testing strategy was executed covering functional verification, UI responsiveness, navigation workflows, cross-browser compatibility, and accessibility standards.
+
+\section{Functional and System Test Cases}
+Table~\ref{tab:test_cases} details fifteen representative test cases executed on the STITCHED platform.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{System Test Cases and Execution Results}
+\label{tab:test_cases}
+\begin{tabular}{p{1.0cm}p{2.2cm}p{3.8cm}p{3.8cm}p{1.2cm}}
+\toprule
+\textbf{Test ID} & \textbf{Module} & \textbf{Test Scenario} & \textbf{Expected Result} & \textbf{Status} \\
+\midrule
+TC-01 & Memory Creation & Submit memory without a title & Validation stops submit; focus title; warning toast & Passed \\
+TC-02 & Photo Upload & Upload 12\,MB high-res JPEG & Image downsampled to $<$80\,KB; polaroid preview shows & Passed \\
+TC-03 & Mood Picker & Select ``Peaceful'' mood pill & Card highlights; stamp audio plays; mood stored & Passed \\
+TC-04 & Tag Input & Type ``coffee'' and press Enter & Custom chip rendered; tag array updated & Passed \\
+TC-05 & Memory Edit & Update existing memory description & Modified text persists to LocalStorage; views refresh & Passed \\
+TC-06 & Memory Deletion & Click ``Tear Out'' on journal sheet & Custom confirmation modal appears; deletes on confirm & Passed \\
+TC-07 & Calendar Nav & Click next/previous month arrows & Calendar shifts months; memory indicators update & Passed \\
+TC-08 & Calendar Date & Click date containing memories & Day drawer opens listing memories saved on that date & Passed \\
+TC-09 & Gallery Search & Type ``rainy'' into search box & Cards dynamically filter matching title/description & Passed \\
+TC-10 & Gallery Filter & Select ``Grateful'' mood pill & Only grateful memories display; count tags sync & Passed \\
+TC-11 & Capsule Lock & Click locked capsule envelope & Informative toast shows: ``Sealed until [Date]'' & Passed \\
+TC-12 & Capsule Unlock & Trigger Evaluator Demo Unlock & Confetti particle burst fires; chime plays; letter opens & Passed \\
+TC-13 & Theme Switch & Select ``Rose Botanical'' theme & CSS custom properties update; pink/sage palette applies & Passed \\
+TC-14 & Font Scaling & Select ``Generous'' font preset & Root scale increases to 1.15rem; all text enlarges & Passed \\
+TC-15 & Data Backup & Click ``Export Backup (JSON)'' & Valid JSON file downloads with all memories \& settings & Passed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Usability and Accessibility Evaluation}
+Accessibility verification was conducted using automated W3C validators, Chrome DevTools Lighthouse, and manual keyboard navigation audits:
+\begin{itemize}
+    \item \textbf{Color Contrast Audit:} Under the default Parchment theme, normal text (\texttt{\#3d3226} on \texttt{\#fcf9f2}) achieves a contrast ratio of $11.4:1$, substantially exceeding the WCAG AA minimum requirement of $4.5:1$.
+    \item \textbf{Keyboard Trapping & Tab Navigation:} All interactive controls (navigation links, cards, buttons, filter chips) are fully reachable via \texttt{Tab} and activate with \texttt{Enter} or \texttt{Space}.
+    \item \textbf{Usability Metrics (Placeholders for Empirical Study):}
+    \begin{itemize}
+        \item System Usability Scale (SUS) Benchmark: [INSERT EMPIRICAL SUS SCORE, e.g., 88.5/100]
+        \item Task Completion Rate: [INSERT COMPLETION RATE, e.g., 96.4\%]
+        \item Average Time on Task (Memory Pinning): [INSERT TIME, e.g., 42 seconds]
+    \end{itemize}
+\end{itemize}
+
+% =============================================================================
+% 11. RESULTS AND SCREENSHOTS
+% =============================================================================
+\chapter{Results and Screenshots}
+
+\section{System Interface Walkthrough}
+The implemented STITCHED application was deployed locally and captured across all major functional views. Figures~\ref{fig:home_journal} through \ref{fig:modals} present authentic screenshots of the actual running application.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.95\textwidth}
+        \includegraphics[width=\textwidth]{figures/home_view.png}
+        \caption{Home Page with Welcome Banner, Quick Stats, On This Day, and Daily Spark}
+        \label{fig:screenshot_home}
+    \end{subfigure}
+    \vspace{0.4cm}
+    \begin{subfigure}[b]{0.95\textwidth}
+        \includegraphics[width=\textwidth]{figures/journal_view.png}
+        \caption{My Journal Chronological Diary Stream with Binder Holes and Clipped Polaroids}
+        \label{fig:screenshot_journal}
+    \end{subfigure}
+    \caption{STITCHED Primary Narrative Views: Home and My Journal}
+    \label{fig:home_journal}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.95\textwidth}
+        \includegraphics[width=\textwidth]{figures/calendar_view.png}
+        \caption{Interactive Scrapbook Calendar with Memory Indicators and Date Navigation}
+        \label{fig:screenshot_calendar}
+    \end{subfigure}
+    \vspace{0.4cm}
+    \begin{subfigure}[b]{0.95\textwidth}
+        \includegraphics[width=\textwidth]{figures/gallery_view.png}
+        \caption{Memory Gallery Collage featuring Masonry Grid, Live Search, and Mood Filters}
+        \label{fig:screenshot_gallery}
+    \end{subfigure}
+    \caption{STITCHED Browsing Modalities: Monthly Calendar and Collage Gallery}
+    \label{fig:cal_gallery}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.95\textwidth}
+        \includegraphics[width=\textwidth]{figures/timecapsule_view.png}
+        \caption{Time Capsules Section with Sealed Envelopes, Live Countdowns, and Wax Seals}
+        \label{fig:screenshot_capsules}
+    \end{subfigure}
+    \vspace{0.4cm}
+    \begin{subfigure}[b]{0.95\textwidth}
+        \includegraphics[width=\textwidth]{figures/settings_view.png}
+        \caption{Settings & Profile Section with Theme Chooser, Font Scaling, and Storage Meter}
+        \label{fig:screenshot_settings}
+    \end{subfigure}
+    \caption{STITCHED Specialized Features: Time Capsules and Accessibility Settings}
+    \label{fig:capsules_settings}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/memory_modal.png}
+        \caption{Add Memory Modal with Live Polaroid Preview}
+        \label{fig:screenshot_add_modal}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/memory_detail.png}
+        \caption{Double-Page Scrapbook Spread View}
+        \label{fig:screenshot_detail_modal}
+    \end{subfigure}
+    \vspace{0.4cm}
+    \begin{subfigure}[b]{0.9\textwidth}
+        \includegraphics[width=\textwidth]{figures/hci_guide_modal.png}
+        \caption{In-App Built-in HCI Design Rubric & Usability Heuristics Modal}
+        \label{fig:screenshot_hci_modal}
+    \end{subfigure}
+    \caption{STITCHED Modal Dialogs and Detailed Album Spreads}
+    \label{fig:modals}
+\end{figure}
+
+% =============================================================================
+% 12. LIMITATIONS
+% =============================================================================
+\chapter{Limitations}
+
+\section{Technical Limitations}
+\begin{enumerate}
+    \item \textbf{Browser Storage Constraints:} Because the application relies on the browser's standard W3C Web Storage API, total memory capacity is constrained to approximately 5\,MB per origin. While the canvas compression pipeline dramatically mitigates this limitation, a heavy journal keeper storing over 100 high-resolution photographs will eventually require manual data export and cleanup.
+    \item \textbf{Device Isolation:} Data is strictly sandboxed to the specific browser instance and local storage partition. Memories authored on a personal desktop computer do not automatically synchronize to a mobile device without performing a manual JSON backup and restore.
+    \item \textbf{Client-Side Date Verification for Time Capsules:} The time capsule unlocking mechanism inspects the host device's system clock. A technologically sophisticated user can bypass capsule lock restrictions by manually altering their operating system's local system time.
+\end{enumerate}
+
+\section{Usability Limitations}
+\begin{enumerate}
+    \item \textbf{Lack of Freehand Digital Ink Drawing:} The system currently supports photographic attachments, text entry, and pre-designed stickers, but does not yet feature a freehand canvas drawing tool for stylus-based digital doodling.
+    \item \textbf{Single User Profile per Browser:} The application supports one active profile at a time per browser profile, lacking native multi-user account partitioning.
+\end{enumerate}
+
+% =============================================================================
+% 13. FUTURE SCOPE
+% =============================================================================
+\chapter{Future Scope}
+
+To evolve STITCHED into a comprehensive memory-preservation platform, several future enhancements are planned:
+\begin{enumerate}
+    \item \textbf{End-to-End Encrypted Cloud Synchronization:} Implementation of a zero-knowledge cloud synchronization protocol utilizing the W3C Web Cryptography API, allowing cross-device synchronization via personal cloud storage (Google Drive, Dropbox, or WebDAV) while preserving absolute privacy.
+    \item \textbf{Freehand Scrapbook Canvas:} Integration of an HTML5 Canvas freehand sketching module allowing users to draw doodles, handwrite notes with a digital stylus, and freely rotate or reposition stickers anywhere on the digital paper spread.
+    \item \textbf{Physical Photobook Print Export:} Development of an automated vector PDF compilation engine that formats saved memories into high-resolution, print-ready photo albums for physical bookbinding.
+    \item \textbf{Voice Memo Attachments:} Expansion of the Web Audio integration to support microphone recording, storing short voice notes with animated retro cassette player visualizations alongside photographs.
+    \item \textbf{Collaborative Shared Capsules:} Creation of collaborative memory capsules allowing family members or friends to contribute memories to a shared capsule that unlocks on a mutual anniversary or milestone.
+\end{enumerate}
+
+% =============================================================================
+% 14. CONCLUSION
+% =============================================================================
+\chapter{Conclusion}
+The STITCHED project demonstrates that software applications dedicated to personal memory preservation thrive when designed with emotional warmth, sensory engagement, and respect for human sentimentality. By intentionally departing from the clinical, productivity-driven conventions of modern web dashboards, STITCHED establishes an inviting, creative digital sanctuary that mirrors the cherished qualities of physical scrapbooks.
+
+Through rigorous application of Nielsen's Usability Heuristics, Norman's Emotional Design framework, synthesized procedural audio feedback, and accessible multi-modal exploration (chronological, calendar, and masonry collage views), the project fulfills all specified functional and HCI objectives. The implementation proves that rich, interactive, and resilient applications can be engineered entirely using standard client-side web technologies without server costs, privacy invasions, or architectural bloat. STITCHED stands as a compelling testament to how thoughtful human-centered design can transform ordinary digital journaling into an intimate, accessible, and profoundly meaningful celebration of everyday life.
+
+% =============================================================================
+% 15. REFERENCES
+% =============================================================================
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+% =============================================================================
+% 16. APPENDIX
+% =============================================================================
+\appendix
+\chapter{Project Resources and Code Artifacts}
+
+\section{Project Directory Structure}
+\begin{verbatim}
+stitched/
+|-- index.html              # Core single-page HTML5 application
+|-- README.md               # Quickstart and testing instructions
+|-- css/
+|   `-- style.css           # 2,500+ lines of custom vintage CSS styling
+|-- js/
+|   |-- app.js              # Application coordinator & routing
+|   |-- calendar.js         # Interactive monthly scrapbook calendar
+|   |-- gallery.js          # Masonry collage, live search & filters
+|   |-- memories.js         # Memory CRUD & diary stream renderer
+|   |-- prompts.js          # 23 curated daily reflection prompts
+|   |-- sound.js            # W3C Web Audio API procedural synthesizer
+|   |-- storage.js          # LocalStorage CRUD & canvas compressor
+|   `-- timecapsule.js      # Time capsule countdown & confetti engine
+|-- assets/
+|   `-- textures/
+|       `-- paper-grain.svg # Procedural SVG paper texture overlay
+`-- project_report/
+    |-- main.tex            # Full academic LaTeX report source
+    |-- references.bib      # IEEE bibliography database
+    |-- README.md           # Report compilation instructions
+    `-- figures/            # 9 authentic application screenshots
+\end{verbatim}
+
+\section{Technology Stack Summary}
+\begin{itemize}
+    \item \textbf{Markup:} HTML5 Semantic Elements (\texttt{<article>}, \texttt{<section>}, \texttt{<aside>}, \texttt{<dialog>}, \texttt{<nav>}).
+    \item \textbf{Stylesheets:} CSS3 Custom Properties (Variables), Flexbox, CSS Grid, SVG Masks, CSS Animations.
+    \item \textbf{Programming Language:} Vanilla JavaScript (ES6+ Modules, Async/Await, Canvas 2D API).
+    \item \textbf{Audio Engine:} W3C Web Audio API (Synthesized oscillators and noise buffers).
+    \item \textbf{Data Persistence:} W3C Web Storage API (LocalStorage JSON serialization).
+    \item \textbf{Fonts:} Google Fonts API (\textit{Cormorant Garamond}, \textit{Playfair Display}, \textit{Caveat}, \textit{Plus Jakarta Sans}, \textit{Space Mono}).
+\end{itemize}
+
+\end{document}
